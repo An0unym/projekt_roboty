@@ -1,11 +1,11 @@
-class robot:
+class Robot:
     """
     Robot Class. Contains attributes:
     :param name: Robot's class name
     :type name: str
 
-    :param HP: Robot's Health Points
-    :type HP: int
+    :param hp: Robot's Health Points
+    :type hp: int
 
     :param attack: Robot's attack value
     :type attack: int
@@ -16,23 +16,37 @@ class robot:
     :param speed: Robot's speed value
     :type speed: int
 
-    :param EP: Robot's Energy Points
-    :type EP: int
+    :param ep: Robot's Energy Points
+    :type ep: int
 
-    :param EP_req: Robot's required EP for a special move
-    :type EP_req: int
+    :param ep_req: Robot's required ep for a special move
+    :type ep_req: int
+    
+    :param active: check for active abilities
+    :type active: int
     """
-    def __init__(self,name,HP,attack,defense,speed,EP,EP_req):
+    def __init__(self,name,hp,attack,defense,speed,ep_req,ep = 0,active = 0):
         self.name=name
-        self.HP=HP
+        self.hp=hp
         self.attack=attack
         self.defense=defense
         self.speed=speed
-        self.EP=EP
-        self.EP_req=EP_req
+        self.ep=ep
+        self.ep_req=ep_req
+        self.active=active
+
+    def special_move(self,defense):
+        match self.name:
+            case "fighter":
+                return self.attack+defense
+            case "heavy":
+                self.active = 2
+                self.defense = self.defense*2
+                return defense
+
 
     def on_hit(self, damage):
-        self.HP = self.HP - damage + self.defense
+        self.hp = self.hp - damage + self.defense
 
     def attack_bot(self):
         return self.attack
