@@ -30,3 +30,12 @@ class robot:
         self.speed=speed
         self.EP=EP
         self.EP_req=EP_req
+
+    def on_hit(self, damage):
+        self.HP = self.HP - damage + self.defense
+
+    def attack_bot(self):
+        return self.attack
+
+    def classic_attack_player(self):
+        return self.attack
