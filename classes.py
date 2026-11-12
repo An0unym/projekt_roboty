@@ -64,8 +64,26 @@ class Robot:
                 self.ep = 0
                 self.ep_req = 2
                 self.active = 0
+            case "stump":
+                self.name = name
+                self.hp = 60
+                self.attack = 7
+                self.defense = 2
+                self.speed = 2
+                self.ep = 0
+                self.ep_req = 1
+                self.active = 0
+            case "barbarian":
+                self.name = name
+                self.hp = 80
+                self.attack = 15
+                self.defense = 4
+                self.speed = 3
+                self.ep = 0
+                self.ep_req = 3
+                self.active = 0
 
-    def special_move(self,defense):
+    def special_move(self,defense,attack):
         match str(self.name):
             case "fighter":
                 self.ep = 0
@@ -83,6 +101,15 @@ class Robot:
             case "warlock":
                 self.ep = 0
                 self.attack = self.attack*2
+                return defense
+            case "stump":
+                self.ep = 0
+                self.defense = (self.defense+1)%attack
+                return defense
+            case "barbarian":
+                self.ep = 0
+                self.active = 2
+                self.attack = self.attack * 2
                 return defense
 
 
@@ -104,3 +131,6 @@ class Robot:
                     self.defense = int(self.defense/2)
                 case "sleeper":
                     self.speed = int(self.speed/2)
+                case "barbarian":
+                    self.attack = int(round(self.attack/2))
+            self.active = -1

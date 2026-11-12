@@ -1,6 +1,6 @@
 from classes import Robot
 
-available_classes = ["fighter","heavy","sleeper","warlock"]
+available_classes = ["fighter","heavy","sleeper","warlock","barbarian","stump"]
 
 def create_character():
     name = str(input())
@@ -17,20 +17,20 @@ def game_loop():
     while player.hp > 0 and bot.hp > 0:
         if player.speed > bot.speed:
             if player.ep == player.ep_req:
-                bot.on_hit(player.special_move(bot.defense))
+                bot.on_hit(player.special_move(bot.defense,bot.attack))
             else:
                 bot.on_hit(player.attack)
             if bot.ep==bot.ep_req:
-                player.on_hit(bot.special_move(player.defense))
+                player.on_hit(bot.special_move(player.defense,player.attack))
             else:
                 player.on_hit(bot.attack)
         else:
             if bot.ep == bot.ep_req:
-                player.on_hit(bot.special_move(player.defense))
+                player.on_hit(bot.special_move(player.defense,player.attack))
             else:
                 player.on_hit(bot.attack)
             if player.ep == player.ep_req:
-                bot.on_hit(player.special_move(bot.defense))
+                bot.on_hit(player.special_move(bot.defense,bot.attack))
             else:
                 bot.on_hit(player.attack)
         print(f"player: {player.hp}   bot: {bot.hp}")
