@@ -1,7 +1,17 @@
 from classes import Robot
 
-player = Robot("fighter",80,20,5,3,3)
-bot = Robot("heavy",80,20,5,2,3)
+available_classes = ["fighter","heavy"]
+
+def create_character():
+    name = str(input())
+    if name not in available_classes:
+        print("invalid class - assigning fighter")
+        return Robot("fighter")
+    character = Robot(name)
+    return character
+
+player = create_character()
+bot = create_character()
 
 def game_loop():
     while player.hp > 0 or bot.hp > 0:

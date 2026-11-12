@@ -25,15 +25,27 @@ class Robot:
     :param active: check for active abilities
     :type active: int
     """
-    def __init__(self,name,hp,attack,defense,speed,ep_req,ep = 0,active = 0):
-        self.name=name
-        self.hp=hp
-        self.attack=attack
-        self.defense=defense
-        self.speed=speed
-        self.ep=ep
-        self.ep_req=ep_req
-        self.active=active
+
+    def __init__(self,name):
+        match name:
+            case "fighter":
+                self.name = name
+                self.hp = 80
+                self.attack = 20
+                self.defense = 2
+                self.speed = 3
+                self.ep = 0
+                self.ep_req = 2
+                self.active = 0
+            case "heavy":
+                self.name = name
+                self.hp = 120
+                self.attack = 10
+                self.defense = 5
+                self.speed = 1
+                self.ep = 0
+                self.ep_req = 4
+                self.active = 0
 
     def special_move(self,defense):
         match self.name:
