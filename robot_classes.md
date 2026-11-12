@@ -17,5 +17,5 @@
 |heavy|120|10|5|1|4|double your defense for the next round|
 |sleeper|85|15|3|4|3|double your speed for the next two rounds|
 |warlock|70|5|5|5|1|double your attack damage permanently|
-|stump|60|7|2|2|1|double your defense permanently|
+|stump|60|7|2|2|1|permanently increase your defense by 1|
 |barbarian|80|15|4|3|3|double your attack for the next round|
