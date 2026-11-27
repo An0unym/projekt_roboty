@@ -1,29 +1,14 @@
 class Robot:
     """
-    Robot Class. Contains attributes:
-    :param name: Robot's class name
-    :type name: str
-
-    :param hp: Robot's Health Points
-    :type hp: int
-
-    :param attack: Robot's attack value
-    :type attack: int
-
-    :param defense: Robot's defense value
-    :type name: int
-
-    :param speed: Robot's speed value
-    :type speed: int
-
-    :param ep: Robot's Energy Points
-    :type ep: int
-
-    :param ep_req: Robot's required ep for a special move
-    :type ep_req: int
-    
-    :param active: check for active abilities
-    :type active: int
+    Base class for all the robots. attributes:
+    :param name: Class name (str)
+    :param hp: Health Points (int)
+    :param attack: Attack strength (int)
+    :param defense: Defense value (int)
+    :param speed: Speed value determines which robot starts first (int)
+    :param ep: Current energy for a special ability (int)
+    :param ep_req: Energy required to use a special ability (int)
+    :param active: Active effect timer (int)
     """
 
     def __init__(self,name):
