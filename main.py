@@ -1,4 +1,4 @@
-from classes_final import ROBOT_CLASSES
+from classes import ROBOT_CLASSES
 
 available_classes = list(ROBOT_CLASSES)
 
